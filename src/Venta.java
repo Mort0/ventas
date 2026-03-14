@@ -1,5 +1,5 @@
 import java.time.LocalDate;
-
+import java.util.*;
 public class Venta {
     private Cliente cliente;
     private Producto producto;
@@ -36,5 +36,6 @@ public class Venta {
     public double calcularTotal(){
         return producto.getPrecio() * cantidad;
     }
+
 
 }

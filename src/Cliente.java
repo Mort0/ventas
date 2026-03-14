@@ -23,7 +23,7 @@ public class Cliente {
     }
 
     public String getNombre(){
-        return nombres;
+        return nombres+" "+apellidos;
     }
     
 }

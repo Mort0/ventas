@@ -77,6 +77,7 @@ public class App {
         venta.add(new Venta(clientes.get(4), stock.get(4), vendedor_2, LocalDate.of(2026, Month.AUGUST, 1), "Tarjeta", 20));
         stock.get(4).setStock(stock.get(4).getStock() - 20);
 
+
         System.out.println("++++++++++++++++++++++++++++++++++++++++++++++++");
 
         System.out.println("Stock final: ");
@@ -87,17 +88,22 @@ public class App {
         System.out.println("************************************************\nVentas entre Enero y Junio: "+"\n__________________");
         LocalDate inicio = LocalDate.of(2026, 1, 1);
         LocalDate fin = LocalDate.of(2026, 6, 30);
-        for (Venta v : venta) {
-            if (!v.getFecha().isBefore(inicio) && !v.getFecha().isAfter(fin)) {
-                System.out.println(v.getCliente().getNombre()+"\n"
-                        +v.getProducto().getNombre()+": "
-                        +v.getCantidad()+"\n"
-                        +v.getFecha()+"\n__________________");
-            }
+
+        System.out.println(getPeriodo(inicio, fin, venta));
 
         }
 
+    public static String getPeriodo(LocalDate inicio, LocalDate fin, ArrayList<Venta> venta){ 
+        String resultado = "";
+        for (Venta v : venta) {
+            if (!v.getFecha().isBefore(inicio) && !v.getFecha().isAfter(fin)) {
+                resultado += v.getCliente().getNombre()+"\n"
+                        +v.getProducto().getNombre()+": "
+                        +v.getCantidad()+"\n"
+                        +v.getFecha()+"\n__________________\n";
+            }
+        }
+        return resultado;
         }
 
     }
-
